@@ -11,19 +11,22 @@ namespace mvc.Services
             {
                 Id = 1,
                 Name = "Juan Dela Cruz",
-                Email = "juan@email.com"
+                Email = "juan@email.com",
+                Grade = 95
             },
             new Student
             {
                 Id = 2,
                 Name = "Carl Gian",
-                Email = "carl@email.com"
+                Email = "carl@email.com",
+                Grade = 88
             },
             new Student
             {
                 Id = 3,
                 Name = "Christian Gutierrez",
-                Email = "christian@email.com"
+                Email = "christian@email.com",
+                Grade = 92
             }
         };
 
