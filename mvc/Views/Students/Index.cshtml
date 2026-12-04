@@ -1,0 +1,36 @@
+﻿@model List<mvc.Models.Student>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h1>Student Directory</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Id</td>
+                <td>@student.Name</td>
+                <td>@student.Email</td>
+                <td>
+                    <a asp-controller="Students"
+                       asp-action="Details"
+                       asp-route-id="@student.Id">
+                        View Details
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

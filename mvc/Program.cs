@@ -1,4 +1,6 @@
+using mvc.Services;
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<IStudentStore, DemoStudentStore>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
