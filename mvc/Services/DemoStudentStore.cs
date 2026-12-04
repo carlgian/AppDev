@@ -4,7 +4,6 @@ namespace mvc.Services
 {
     public class DemoStudentStore : IStudentStore
     {
-        // Temporary in-memory student records.
         private readonly List<Student> _students = new()
         {
             new Student
@@ -17,15 +16,15 @@ namespace mvc.Services
             new Student
             {
                 Id = 2,
-                Name = "Carl Gian",
-                Email = "carl@email.com",
+                Name = "Maria Santos",
+                Email = "maria@email.com",
                 Grade = 88
             },
             new Student
             {
                 Id = 3,
-                Name = "Christian Gutierrez",
-                Email = "christian@email.com",
+                Name = "Pedro Reyes",
+                Email = "pedro@email.com",
                 Grade = 92
             }
         };
@@ -38,6 +37,15 @@ namespace mvc.Services
         public Student? GetById(int id)
         {
             return _students.FirstOrDefault(s => s.Id == id);
+        }
+
+        public void Add(Student student)
+        {
+            student.Id = _students.Count > 0
+                ? _students.Max(s => s.Id) + 1
+                : 1;
+
+            _students.Add(student);
         }
     }
 }
